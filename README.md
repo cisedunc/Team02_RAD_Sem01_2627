@@ -114,4 +114,4 @@ Records that orders point to are never deleted. Use the status columns instead (
 
 ---
 
-Parts of this code were drafted with AI assistance (Claude) and reviewed by the author named in each file header. Every use is logged in the AI Usage Log of the team workbook.
+Parts of this code were drafted with AI assistance and reviewed by the author named in each file header. Every use is logged in the AI Usage Log of the team workbook.
