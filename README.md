@@ -1,6 +1,6 @@
 # SaigonBite OFDH – Team 02
 
-Online Food Delivery Hub for the SaigonBite case study (RAD final project, lecturer Ky-Trung Pham).
+Online Food Delivery Hub for the SaigonBite case study (RAD final project, lecturer Pham Thai Ky Trung).
 
 | Member | ID | Use cases |
 |---|---|---|
