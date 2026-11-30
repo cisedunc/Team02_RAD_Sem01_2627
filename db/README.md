@@ -1,6 +1,12 @@
 # SaigonBite database (Team 02)
 
-Run in this order (MySQL 8.0.16+ or MariaDB 10.5+):
+Easiest way, from the project folder (uses the account in `.env`):
+
+    npm run db:reset        # drops and recreates every table and view, then loads 03_sample_data.sql
+
+`npm test` does the same on its own database (`saigonbite_test`), so tests never touch your demo data.
+
+Or run the scripts by hand, in this order (MySQL 8.0.16+ or MariaDB 10.5+):
 
     mysql -u root -p < 01_create_database.sql
     mysql -u root -p < 02_create_tables.sql
