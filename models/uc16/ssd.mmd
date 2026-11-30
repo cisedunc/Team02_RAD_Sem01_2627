@@ -1,0 +1,20 @@
+sequenceDiagram
+  title UC-16 SSD, sales report (522K0041)
+  actor Mgr as :Manager
+  participant Sys as :System
+  Mgr->>Sys: openReports()
+  Sys-->>Mgr: report types, list of hubs and brands
+  loop until a report is shown
+    Mgr->>Sys: runReport(type, fromDate, toDate, hubIDs, brandIDs)
+    alt filters invalid
+      Sys-->>Mgr: error message
+    else no delivered orders in range
+      Sys-->>Mgr: "no data" message
+    else data found
+      Sys-->>Mgr: totals by hub, brand and item, chart
+    end
+  end
+  opt export
+    Mgr->>Sys: exportReport(format)
+    Sys-->>Mgr: report file (PDF or Excel)
+  end

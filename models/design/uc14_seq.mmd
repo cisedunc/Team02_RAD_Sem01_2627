@@ -1,0 +1,38 @@
+sequenceDiagram
+  title UC-14 Sequence diagram, add and publish a menu item (522K0041)
+  actor A as :Administrator
+  participant V as :MenuManagementView
+  participant C as :MenuController
+  participant BD as :BrandDAO
+  participant ID as :MenuItemDAO
+  participant B as b:Brand
+  participant M as m:MenuItem
+  A->>V: select brand, fill form, click Save
+  V->>C: addMenuItem(brandID, name, description, price)
+  C->>BD: findByID(brandID)
+  BD-->>C: b
+  C->>B: hasItemNamed(name)
+  B-->>C: false
+  C->>M: create(name, description, price)
+  Note right of M: status = Draft
+  C->>B: addItem(m)
+  C->>ID: save(m)
+  ID-->>C: itemID
+  C-->>V: itemID, Draft
+  A->>V: click Publish
+  V->>C: publishMenuItem(itemID)
+  C->>ID: findByID(itemID)
+  ID-->>C: m
+  C->>B: getActiveHubs()
+  B-->>C: hubs
+  alt hubs is not empty
+    C->>M: publish(hubs)
+    loop for each hub h
+      M->>M: create HubItemAvailability(h, isAvailable = true)
+    end
+    Note right of M: status = Active
+    C->>ID: save(m)
+    C-->>V: Active, hubs
+  else no active hub
+    C-->>V: publish refused, still Draft
+  end

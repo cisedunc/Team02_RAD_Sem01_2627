@@ -1,0 +1,31 @@
+---
+title: UC-14 Manage brands and menu items - Add a menu item (author 522K0041)
+---
+flowchart TB
+  subgraph A[Administrator]
+    a1([Start]) --> a2[Open Menu management]
+    a3[Select a brand]
+    a5[Choose Add menu item]
+    a6[Enter name, description, price]
+    a9[Fix the input]
+    a11{Publish now?}
+    a13([End: item saved as Draft])
+    a15([End: item is Active])
+  end
+  subgraph S[System]
+    s1[Show active brands]
+    s2[Show the brand's menu items]
+    s3{Input valid and name unique in the brand?}
+    s4[Show the error]
+    s5[Save MenuItem with status Draft]
+    s6{Brand cooked by at least one active hub?}
+    s7[Refuse publish, keep Draft]
+    s8[Set status Active and create HubItemAvailability for each hub of the brand]
+  end
+  a2 --> s1 --> a3 --> s2 --> a5 --> a6 --> s3
+  s3 -- No --> s4 --> a9 --> a6
+  s3 -- Yes --> s5 --> a11
+  a11 -- No --> a13
+  a11 -- Yes --> s6
+  s6 -- No --> s7 --> a13
+  s6 -- Yes --> s8 --> a15

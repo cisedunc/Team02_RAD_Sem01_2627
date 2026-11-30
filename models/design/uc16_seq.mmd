@@ -1,0 +1,38 @@
+sequenceDiagram
+  title UC-16 Sequence diagram, sales report (522K0041)
+  actor Mg as :Manager
+  participant V as :ReportView
+  participant C as :ReportController
+  participant R as r:SalesReport
+  participant OD as :OrderDAO
+  participant X as :ReportExporter
+  Mg->>V: choose Sales, dates, hubs, brands, click Run
+  V->>C: runReport(SALES, from, to, hubIDs, brandIDs)
+  C->>R: create(from, to, hubIDs, brandIDs)
+  C->>R: validate()
+  alt filters invalid
+    R-->>C: errors
+    C-->>V: show errors
+  else valid
+    C->>R: startGenerating()
+    Note right of R: status = Generating
+    C->>OD: sumDeliveredLines(from, to, hubIDs, brandIDs)
+    Note right of OD: Delivered orders with placedAt in range, gross sales = quantity x unitPrice by hub, brand, item
+    OD-->>C: rows
+    alt rows is empty
+      C->>R: markEmpty()
+      C-->>V: "no data for these filters"
+    else rows found
+      C->>R: addLines(rows)
+      Note right of R: status = Displayed, grandTotal derived
+      C-->>V: r (table and chart)
+    end
+  end
+  opt Export
+    Mg->>V: click Export (PDF or Excel)
+    V->>C: exportReport(format)
+    C->>X: export(r, format)
+    X-->>C: file
+    C->>R: markExported()
+    C-->>V: file download
+  end

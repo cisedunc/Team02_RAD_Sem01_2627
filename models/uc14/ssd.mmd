@@ -1,0 +1,24 @@
+sequenceDiagram
+  title UC-14 SSD, add a menu item (522K0041)
+  actor Admin as :Administrator
+  participant Sys as :System
+  Admin->>Sys: openMenuManagement()
+  Sys-->>Admin: list of active brands
+  Admin->>Sys: selectBrand(brandID)
+  Sys-->>Admin: brand details and its menu items
+  loop until the input is valid
+    Admin->>Sys: addMenuItem(brandID, name, description, price)
+    alt input invalid or name already used in the brand
+      Sys-->>Admin: error message
+    else valid
+      Sys-->>Admin: itemID, status = Draft
+    end
+  end
+  opt publish now
+    Admin->>Sys: publishMenuItem(itemID)
+    alt brand has at least one active hub
+      Sys-->>Admin: status = Active, hubs where it is available
+    else no active hub
+      Sys-->>Admin: publish refused, item stays Draft
+    end
+  end

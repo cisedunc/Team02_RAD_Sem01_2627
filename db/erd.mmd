@@ -1,0 +1,161 @@
+---
+title: SaigonBite database (MySQL), mapped from the domain model - author 522K0041
+---
+erDiagram
+  brand {
+    int brand_id PK
+    varchar name UK
+    varchar cuisine_type
+    enum status
+  }
+  cash_payment {
+    int payment_id PK,FK
+    int shipper_id FK "nullable"
+    datetime collected_at  "nullable"
+  }
+  customer {
+    int customer_id PK
+    enum customer_type
+    varchar full_name
+    datetime registered_at
+    enum account_status
+  }
+  delivery {
+    int delivery_id PK
+    int order_id FK,UK
+    int shipper_id FK
+    decimal distance_km
+    datetime assigned_at
+    datetime picked_up_at  "nullable"
+    datetime delivered_at  "nullable"
+    enum status
+    varchar failure_reason  "nullable"
+  }
+  delivery_address {
+    int address_id PK
+    int customer_id FK
+    varchar label
+    varchar address_line
+    varchar district
+    varchar hotel_name  "nullable"
+    decimal latitude
+    decimal longitude
+  }
+  foreign_tourist {
+    int customer_id PK,FK
+    varchar passport_number
+    varchar nationality
+    varchar email UK
+  }
+  hub {
+    int hub_id PK
+    varchar name UK
+    varchar address
+    varchar district
+    int kitchen_capacity
+    decimal max_delivery_km
+    enum status
+  }
+  hub_brand {
+    int hub_id PK,FK
+    int brand_id PK,FK
+  }
+  hub_item_availability {
+    int hub_id PK,FK
+    int item_id PK,FK
+    tinyint is_available
+    datetime updated_at
+  }
+  kitchen_staff {
+    int staff_id PK
+    int hub_id FK
+    varchar full_name
+    varchar phone UK
+  }
+  local_customer {
+    int customer_id PK,FK
+    varchar mobile_phone UK
+  }
+  menu_item {
+    int item_id PK
+    int brand_id FK
+    varchar name
+    varchar description
+    decimal price
+    enum status
+  }
+  online_payment {
+    int payment_id PK,FK
+    varchar provider
+    varchar method
+    varchar transaction_ref UK
+    datetime paid_at  "nullable"
+  }
+  orders {
+    int order_id PK
+    int customer_id FK
+    int hub_id FK
+    int address_id FK
+    int voucher_id FK "nullable"
+    datetime placed_at
+    enum status
+    decimal subtotal
+    decimal delivery_fee
+    decimal discount_amount
+    decimal total_amount  "derived"
+    varchar cancel_reason  "nullable"
+  }
+  order_line {
+    int order_id PK,FK
+    int item_id PK,FK
+    int quantity
+    decimal unit_price
+    varchar note  "nullable"
+    decimal line_total  "derived"
+  }
+  payment {
+    int payment_id PK
+    int order_id FK
+    enum payment_type
+    decimal amount
+    enum status
+    datetime created_at
+  }
+  shipper {
+    int shipper_id PK
+    varchar full_name
+    varchar phone UK
+    varchar vehicle_plate UK
+    enum status
+  }
+  voucher {
+    int voucher_id PK
+    varchar code UK
+    enum discount_type
+    decimal discount_value
+    decimal min_order_value
+    date valid_from
+    date valid_to
+    enum status
+  }
+  payment ||--o| cash_payment : "payment_id"
+  shipper |o--o{ cash_payment : "shipper_id"
+  customer ||--o| local_customer : "customer_id"
+  customer ||--o| foreign_tourist : "customer_id"
+  menu_item ||--o{ order_line : "item_id"
+  orders ||--o{ order_line : "order_id"
+  payment ||--o| online_payment : "payment_id"
+  hub ||--o{ hub_item_availability : "hub_id"
+  menu_item ||--o{ hub_item_availability : "item_id"
+  customer ||--o{ delivery_address : "customer_id"
+  delivery_address ||--o{ orders : "address_id"
+  customer ||--o{ orders : "customer_id"
+  hub ||--o{ orders : "hub_id"
+  voucher |o--o{ orders : "voucher_id"
+  brand ||--o{ hub_brand : "brand_id"
+  hub ||--o{ hub_brand : "hub_id"
+  hub ||--o{ kitchen_staff : "hub_id"
+  orders ||--o| delivery : "order_id"
+  shipper ||--o{ delivery : "shipper_id"
+  brand ||--o{ menu_item : "brand_id"
+  orders ||--o{ payment : "order_id"

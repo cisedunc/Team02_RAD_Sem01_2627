@@ -1,0 +1,52 @@
+---
+title: UC-16 Design class diagram, before methods (author 522K0041)
+---
+classDiagram
+  direction LR
+  class ReportView {
+    <<view>>
+  }
+  class ReportController {
+    <<controller>>
+  }
+  class SalesReport {
+    <<entity, not stored>>
+    -fromDate: Date
+    -toDate: Date
+    -hubIDs: List~int~
+    -brandIDs: List~int~
+    -status: ReportStatus
+    -/grandTotal: decimal
+  }
+  class SalesReportLine {
+    <<entity, not stored>>
+    -hubName: String
+    -brandName: String
+    -itemName: String
+    -quantity: int
+    -revenue: decimal
+  }
+  class Order {
+    <<entity>>
+    -orderID: int
+    -placedAt: DateTime
+    -status: OrderStatus
+  }
+  class OrderLine {
+    <<entity>>
+    -quantity: int
+    -unitPrice: decimal
+  }
+  class OrderDAO {
+    <<data access>>
+  }
+  class ReportExporter {
+    <<service>>
+  }
+  ReportView --> ReportController
+  ReportController --> OrderDAO
+  ReportController --> ReportExporter
+  ReportController --> SalesReport
+  SalesReport "1" *-- "0..*" SalesReportLine
+  OrderDAO ..> Order
+  Order "1" *-- "1..*" OrderLine

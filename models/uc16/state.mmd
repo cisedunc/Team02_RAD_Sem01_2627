@@ -1,0 +1,23 @@
+---
+title: Report state machine (UC-16, author 522K0041)
+---
+stateDiagram-v2
+  direction LR
+  [*] --> Draft : openReports
+  Draft --> Draft : runReport [filters invalid]
+  Draft --> Generating : runReport [filters valid]
+  Generating --> Empty : [no delivered orders]
+  Generating --> Displayed : [data found]
+  Empty --> Generating : runReport [new valid filters]
+  Displayed --> Generating : runReport [new valid filters]
+  Displayed --> Exported : exportReport
+  Exported --> Exported : exportReport [other format]
+  Exported --> Generating : runReport [new valid filters]
+  Displayed --> [*] : close
+  Empty --> [*] : close
+  Exported --> [*] : close
+  note left of Draft
+    Read-only: no order, payment or delivery
+    data changes in any state. An Empty report
+    cannot be exported.
+  end note
