@@ -1,0 +1,13 @@
+<%- include('../partials/header') %>
+<p class="crumbs"><a href="/">Home</a> / <%= page.uc %></p>
+<h1><%= page.uc %></h1>
+<div class="alert">This screen is not built yet. Owner: <strong><%= page.owner %></strong></div>
+<section class="panel">
+  <h2>Where the code goes</h2>
+  <ul>
+    <% page.files.forEach(function (file) { %><li><code><%= file %></code></li><% }) %>
+  </ul>
+  <p><strong>Uses:</strong> <%= page.uses %></p>
+  <p class="desc">Copy the UC-14 pattern: <code>routes/managementRoutes.js</code> → <code>application/management/MenuController.js</code> → <code>domain/hubs_menus/</code> → <code>dataaccess/</code>. See the README section "Adding your use case".</p>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+<p class="crumbs"><a href="/">Home</a> / Menu management</p>
+<h1>Menu management</h1>
+<p class="lead">Choose a brand to manage its menu. Only active brands are listed; an archived brand's items stay hidden from customers.</p>
+
+<% if (brands.length === 0) { %>
+  <p class="empty">There are no active brands.</p>
+<% } else { %>
+<table class="grid">
+  <thead><tr><th>Brand</th><th>Cuisine</th><th class="num">Draft</th><th class="num">Active</th><th class="num">Archived</th><th></th></tr></thead>
+  <tbody>
+  <% brands.forEach(function (brand) { %>
+    <tr>
+      <td><a href="/admin/menu/brands/<%= brand.brandId %>"><strong><%= brand.name %></strong></a></td>
+      <td><%= brand.cuisineType %></td>
+      <td class="num"><%= brand.counts.draft %></td>
+      <td class="num"><%= brand.counts.active %></td>
+      <td class="num"><%= brand.counts.archived %></td>
+      <td class="right"><a class="btn small" href="/admin/menu/brands/<%= brand.brandId %>">Open menu</a></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+<% } %>
+<%- include('../partials/footer') %>

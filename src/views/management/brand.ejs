@@ -1,0 +1,60 @@
+<%- include('../partials/header') %>
+<p class="crumbs"><a href="/">Home</a> / <a href="/admin/menu">Menu management</a> / <%= brand.name %></p>
+<h1><%= brand.name %> <small><%= brand.cuisineType %></small></h1>
+
+<p class="hubs">Cooked at:
+  <% if (brand.hubs.length === 0) { %><span class="chip off">no hub yet</span><% } %>
+  <% brand.hubs.forEach(function (hub) { %>
+    <span class="chip <%= hub.isActive() ? '' : 'off' %>"><%= hub.name %><%= hub.isActive() ? '' : ' (inactive)' %></span>
+  <% }) %>
+</p>
+
+<% if (message) { %><div class="alert ok" role="status"><%= message %></div><% } %>
+<% if (error) { %><div class="alert err" role="alert"><strong>Not done:</strong> <%= error %></div><% } %>
+
+<table class="grid items">
+  <thead><tr><th>Item</th><th class="num">Price</th><th>Status</th><th>Hubs</th><th class="right">Actions</th></tr></thead>
+  <tbody>
+  <% if (brand.items.length === 0) { %>
+    <tr><td colspan="5" class="empty">No items yet. Add the first one below.</td></tr>
+  <% } %>
+  <% brand.items.forEach(function (item) { %>
+    <tr id="item-<%= item.itemId %>" class="<%= item.status === 'Archived' ? 'muted' : '' %>">
+      <td><strong><%= item.name %></strong><br><span class="desc"><%= item.description %></span></td>
+      <td class="num"><%= vnd(item.price) %></td>
+      <td><span class="badge <%= item.status.toLowerCase() %>"><%= item.status %></span></td>
+      <td>
+        <% if (item.availability.length === 0) { %><span class="desc">not on any menu</span><% } %>
+        <% item.availability.forEach(function (a) { %>
+          <span class="chip <%= a.isAvailable ? '' : 'off' %>"><%= a.hubName %><%= a.isAvailable ? '' : ' · sold out' %></span>
+        <% }) %>
+      </td>
+      <td class="right actions">
+        <% if (item.status !== 'Archived') { %>
+          <a class="btn small ghost" href="/admin/menu/items/<%= item.itemId %>/edit">Edit</a>
+        <% } %>
+        <% if (item.status === 'Draft') { %>
+          <form method="post" action="/admin/menu/items/<%= item.itemId %>/publish"><button class="btn small">Publish</button></form>
+          <form method="post" action="/admin/menu/items/<%= item.itemId %>/discard" onsubmit="return confirm('Discard this draft? It will be deleted.')"><button class="btn small danger">Discard</button></form>
+        <% } else if (item.status === 'Active') { %>
+          <form method="post" action="/admin/menu/items/<%= item.itemId %>/archive" onsubmit="return confirm('Archive this item? Customers will no longer see it.')"><button class="btn small ghost">Archive</button></form>
+        <% } else { %>
+          <form method="post" action="/admin/menu/items/<%= item.itemId %>/restore"><button class="btn small">Restore</button></form>
+        <% } %>
+      </td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+
+<section class="panel">
+  <h2>Add a menu item</h2>
+  <p class="desc">New items start as a Draft. Customers only see an item after you publish it.</p>
+  <form method="post" action="/admin/menu/brands/<%= brand.brandId %>/items" class="form">
+    <label>Name<input name="name" maxlength="100" required value="<%= form.name || '' %>"></label>
+    <label>Price (VND)<input name="price" inputmode="numeric" required placeholder="75,000" value="<%= form.price || '' %>"></label>
+    <label class="wide">Description<textarea name="description" maxlength="500" rows="2" required><%= form.description || '' %></textarea></label>
+    <div class="wide"><button class="btn">Save as Draft</button></div>
+  </form>
+</section>
+<%- include('../partials/footer') %>

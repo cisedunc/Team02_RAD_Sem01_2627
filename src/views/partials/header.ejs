@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · SaigonBite</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="/">SaigonBite <span>OFDH</span></a>
+  <nav>
+    <a href="/admin/menu" class="<%= currentPath.startsWith('/admin/menu') ? 'on' : '' %>">Menu</a>
+    <a href="/admin/reports" class="<%= currentPath.startsWith('/admin/reports') ? 'on' : '' %>">Reports</a>
+    <a href="/order" class="<%= currentPath.startsWith('/order') ? 'on' : '' %>">Order</a>
+    <a href="/kitchen" class="<%= currentPath.startsWith('/kitchen') ? 'on' : '' %>">Kitchen</a>
+    <a href="/shipper" class="<%= currentPath.startsWith('/shipper') ? 'on' : '' %>">Shipper</a>
+  </nav>
+</header>
+<main class="page">
