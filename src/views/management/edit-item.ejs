@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+<p class="crumbs"><a href="/">Home</a> / <a href="/admin/menu">Menu management</a> / <a href="/admin/menu/brands/<%= brand.brandId %>"><%= brand.name %></a> / Edit</p>
+<h1>Edit <%= item.name %> <span class="badge <%= item.status.toLowerCase() %>"><%= item.status %></span></h1>
+
+<% if (error) { %><div class="alert err" role="alert"><strong>Not done:</strong> <%= error %></div><% } %>
+
+<section class="panel">
+  <form method="post" action="/admin/menu/items/<%= item.itemId %>/update" class="form">
+    <label>Name<input name="name" maxlength="100" required value="<%= form.name %>"></label>
+    <label>Price (VND)<input name="price" inputmode="numeric" required value="<%= form.price %>"></label>
+    <label class="wide">Description<textarea name="description" maxlength="500" rows="3" required><%= form.description %></textarea></label>
+    <p class="wide desc">A new price only applies to new orders. Orders already placed keep the price they were placed at.</p>
+    <div class="wide"><button class="btn">Save changes</button> <a class="btn ghost" href="/admin/menu/brands/<%= brand.brandId %>">Cancel</a></div>
+  </form>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,17 @@
+---
+title: MenuItem state machine (UC-14, author 522K0041)
+---
+stateDiagram-v2
+  direction LR
+  [*] --> Draft : addMenuItem [valid]
+  Draft --> Active : publishMenuItem [brand has an active hub]
+  Draft --> [*] : discardMenuItem [never ordered]
+  Active --> Archived : archiveMenuItem
+  Archived --> Active : restoreMenuItem [brand Active]
+  note right of Archived
+    updateMenuItem allowed in Draft and Active (no state change);
+    a new price applies to new orders only.
+    Sold out at one hub = HubItemAvailability.isAvailable,
+    not a MenuItem state. Archiving the brand hides
+    the item without changing its state.
+  end note

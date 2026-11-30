@@ -1,0 +1,82 @@
+---
+title: UC-14 Final design class diagram (author 522K0041)
+---
+classDiagram
+  direction LR
+  class MenuManagementView {
+    <<view>>
+    +showBrands(brands)
+    +showMenu(brand)
+    +showResult(message)
+  }
+  class MenuController {
+    <<controller>>
+    +openMenuManagement() List~Brand~
+    +selectBrand(brandID) Brand
+    +addMenuItem(brandID, name, description, price) int
+    +publishMenuItem(itemID) List~Hub~
+    +updateMenuItem(itemID, name, description, price)
+    +archiveMenuItem(itemID)
+    +restoreMenuItem(itemID)
+    +discardMenuItem(itemID)
+  }
+  class Brand {
+    <<entity>>
+    -brandID: int
+    -name: String
+    -cuisineType: String
+    -status: BrandStatus
+    +hasItemNamed(name) boolean
+    +addItem(item)
+    +removeItem(item)
+    +isActive() boolean
+    +getActiveHubs() List~Hub~
+    +archive()
+  }
+  class MenuItem {
+    <<entity>>
+    -itemID: int
+    -name: String
+    -description: String
+    -price: decimal
+    -status: MenuItemStatus
+    +create(name, description, price)$ MenuItem
+    +publish(hubs)
+    +update(name, description, price)
+    +archive()
+    +restore()
+    +canDiscard() boolean
+  }
+  class Hub {
+    <<entity>>
+    -hubID: int
+    -name: String
+    -status: HubStatus
+    +isActive() boolean
+  }
+  class HubItemAvailability {
+    <<entity>>
+    -isAvailable: boolean
+    -updatedAt: DateTime
+    +setAvailable(flag)
+  }
+  class BrandDAO {
+    <<data access>>
+    +findActive() List~Brand~
+    +findByID(brandID) Brand
+    +save(brand)
+  }
+  class MenuItemDAO {
+    <<data access>>
+    +findByID(itemID) MenuItem
+    +save(item) int
+    +isReferencedByOrders(itemID) boolean
+    +delete(item)
+  }
+  MenuManagementView --> MenuController
+  MenuController --> BrandDAO
+  MenuController --> MenuItemDAO
+  Brand "1" *-- "0..*" MenuItem
+  Hub "1..*" -- "1..*" Brand : cooks for
+  MenuItem "1" --> "0..*" HubItemAvailability
+  HubItemAvailability "0..*" --> "1" Hub

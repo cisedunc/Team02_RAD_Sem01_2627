@@ -1,0 +1,29 @@
+---
+title: UC-16 Produce management reports - Sales report (author 522K0041)
+---
+flowchart TB
+  subgraph M[Manager]
+    m1([Start]) --> m2[Open Reports]
+    m3[Choose report type, date range, hubs and brands]
+    m5[Change the filters]
+    m7{Export?}
+    m8([End: report viewed])
+    m10([End: file downloaded])
+  end
+  subgraph S[System]
+    s1[Show report types: Sales, Hub workload, Delivery performance]
+    s2{Filters valid? from <= to, range <= 12 months}
+    s3[Show the error]
+    s4[Read Delivered orders placed in the range; sum quantity x unitPrice by hub, brand, item]
+    s5{Any orders found?}
+    s6[Show 'no data for these filters']
+    s7[Show totals table and chart]
+    s9[Create PDF or Excel file]
+  end
+  m2 --> s1 --> m3 --> s2
+  s2 -- No --> s3 --> m5 --> s2
+  s2 -- Yes --> s4 --> s5
+  s5 -- No --> s6 --> m5
+  s5 -- Yes --> s7 --> m7
+  m7 -- No --> m8
+  m7 -- Yes --> s9 --> m10

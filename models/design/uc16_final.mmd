@@ -1,0 +1,70 @@
+---
+title: UC-16 Final design class diagram (author 522K0041)
+---
+classDiagram
+  direction LR
+  class ReportView {
+    <<view>>
+    +showReportTypes(hubs, brands)
+    +showReport(report)
+    +showMessage(text)
+    +download(file)
+  }
+  class ReportController {
+    <<controller>>
+    +openReports()
+    +runReport(type, from, to, hubIDs, brandIDs) SalesReport
+    +exportReport(format) File
+  }
+  class SalesReport {
+    <<entity, not stored>>
+    -fromDate: Date
+    -toDate: Date
+    -hubIDs: List~int~
+    -brandIDs: List~int~
+    -status: ReportStatus
+    -/grandTotal: decimal
+    +create(from, to, hubIDs, brandIDs)$ SalesReport
+    +validate() List~String~
+    +startGenerating()
+    +addLines(rows)
+    +markEmpty()
+    +markExported()
+    +getGrandTotal() decimal
+  }
+  class SalesReportLine {
+    <<entity, not stored>>
+    -hubName: String
+    -brandName: String
+    -itemName: String
+    -quantity: int
+    -revenue: decimal
+  }
+  class Order {
+    <<entity>>
+    -orderID: int
+    -placedAt: DateTime
+    -status: OrderStatus
+    +isDelivered() boolean
+  }
+  class OrderLine {
+    <<entity>>
+    -quantity: int
+    -unitPrice: decimal
+    +getLineTotal() decimal
+  }
+  class OrderDAO {
+    <<data access>>
+    +sumDeliveredLines(from, to, hubIDs, brandIDs) List~Row~
+  }
+  class ReportExporter {
+    <<service>>
+    +export(report, format) File
+  }
+  ReportView --> ReportController
+  ReportController --> OrderDAO
+  ReportController --> ReportExporter
+  ReportController --> SalesReport
+  SalesReport "1" *-- "0..*" SalesReportLine
+  OrderDAO ..> Order
+  Order "1" *-- "1..*" OrderLine

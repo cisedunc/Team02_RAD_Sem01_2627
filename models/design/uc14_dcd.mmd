@@ -1,0 +1,50 @@
+---
+title: UC-14 Design class diagram, before methods (author 522K0041)
+---
+classDiagram
+  direction LR
+  class MenuManagementView {
+    <<view>>
+  }
+  class MenuController {
+    <<controller>>
+  }
+  class Brand {
+    <<entity>>
+    -brandID: int
+    -name: String
+    -cuisineType: String
+    -status: BrandStatus
+  }
+  class MenuItem {
+    <<entity>>
+    -itemID: int
+    -name: String
+    -description: String
+    -price: decimal
+    -status: MenuItemStatus
+  }
+  class Hub {
+    <<entity>>
+    -hubID: int
+    -name: String
+    -status: HubStatus
+  }
+  class HubItemAvailability {
+    <<entity>>
+    -isAvailable: boolean
+    -updatedAt: DateTime
+  }
+  class MenuItemDAO {
+    <<data access>>
+  }
+  class BrandDAO {
+    <<data access>>
+  }
+  MenuManagementView --> MenuController
+  MenuController --> BrandDAO
+  MenuController --> MenuItemDAO
+  Brand "1" *-- "0..*" MenuItem
+  Hub "1..*" -- "1..*" Brand : cooks for
+  MenuItem "1" --> "0..*" HubItemAvailability
+  HubItemAvailability "0..*" --> "1" Hub

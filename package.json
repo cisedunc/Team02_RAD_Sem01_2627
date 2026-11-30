@@ -1,0 +1,27 @@
+{
+  "name": "team02-saigonbite",
+  "version": "0.2.0",
+  "description": "SaigonBite Online Food Delivery Hub (OFDH) - RAD final project, Team 02",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:reset": "node db/reset.js",
+    "test": "node --test --test-concurrency=1"
+  },
+  "author": "Team 02 (522I0003, 522K0015, 522K0041)",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "mysql2": "^3.26.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}

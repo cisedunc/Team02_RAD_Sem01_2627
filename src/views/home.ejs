@@ -1,0 +1,36 @@
+<%- include('partials/header') %>
+<section class="intro">
+  <h1>SaigonBite Online Food Delivery Hub</h1>
+  <p>Working prototype for the six use cases of Team 02. One database, one app, and each use case in its own folder.</p>
+</section>
+
+<h2>Ready</h2>
+<div class="cards">
+  <a class="card ready" href="/admin/menu">
+    <span class="tag ok">Working</span>
+    <h3>UC-14 Manage brands and menu items</h3>
+    <p>Add, publish, edit, archive, restore and discard menu items.</p>
+    <span class="who">Vương Đức Anh</span>
+  </a>
+  <div class="card ready">
+    <span class="tag ok">Working</span>
+    <h3>Shared data for other use cases</h3>
+    <ul class="links">
+      <li><a href="/api/menu?hubId=1">/api/menu?hubId=1</a> what a customer can order at a hub</li>
+      <li><a href="/api/hubs/workload">/api/hubs/workload</a> open orders against kitchen capacity</li>
+      <li><a href="/api/health">/api/health</a> database check</li>
+    </ul>
+  </div>
+</div>
+
+<h2>In progress</h2>
+<div class="cards">
+  <% pages.forEach(function (page) { %>
+    <a class="card" href="<%= page.path %>">
+      <span class="tag">To build</span>
+      <h3><%= page.uc %></h3>
+      <span class="who"><%= page.owner %></span>
+    </a>
+  <% }) %>
+</div>
+<%- include('partials/footer') %>
