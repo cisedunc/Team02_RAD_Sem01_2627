@@ -1,0 +1,15 @@
+stateDiagram-v2
+    [*] --> Placed
+    Placed --> Confirmed: confirm order (A-14)
+    Placed --> Rejected: reject order / reason required (A-14)
+    Placed --> Cancelled: customer cancel / reason required
+    Confirmed --> Preparing: kitchen starts preparation
+    Confirmed --> Cancelled: customer cancel / reason required
+    Preparing --> Ready: preparation completed
+    Ready --> PickedUp: shipper pickup (UC-10)
+    PickedUp --> Delivered: delivery successful (UC-10)
+    PickedUp --> Failed: delivery failed (UC-10)
+    Rejected --> [*]
+    Cancelled --> [*]
+    Delivered --> [*]
+    Failed --> [*]
