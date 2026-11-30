@@ -1,0 +1,50 @@
+digraph packages {
+  graph [rankdir=TB, fontname="Arial", fontsize=12, nodesep=0.45, ranksep=0.55, newrank=true, compound=true, label=<<B>SaigonBite OFDH: package diagram of the subsystem</B> (author 522K0041)<BR/><FONT POINT-SIZE="10">Dashed arrows are dependencies (uses). <I>Italic</I> class names are proposed for integration; the owners confirm or rename them.</FONT>>, labelloc=t];
+  node [shape=plain, fontname="Arial", fontsize=10];
+  edge [style=dashed, arrowhead=vee, color="#444444", fontname="Arial", fontsize=9];
+  subgraph cluster_view { label=<<B>«layer» View</B>>; labeljust=l; style="filled"; fillcolor="#F7F9FC"; color="#7F7F7F"; fontsize=11;
+    v_ord [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCE6F2" SIDES="LTR" ALIGN="LEFT"><B>ordering.view</B></TD><TD BORDER="0"></TD></TR><TR><TD COLSPAN="2" BGCOLOR="white" ALIGN="LEFT" BALIGN="LEFT"><I>CustomerOrderView</I><BR/><I>OrderTrackingView</I></TD></TR><TR><TD COLSPAN="2" BGCOLOR="white" ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#555555">UC-03, UC-04 · 522I0003</FONT></TD></TR></TABLE>>];
+    v_ops [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCE6F2" SIDES="LTR" ALIGN="LEFT"><B>operations.view</B></TD><TD BORDER="0"></TD></TR><TR><TD COLSPAN="2" BGCOLOR="white" ALIGN="LEFT" BALIGN="LEFT"><I>KitchenQueueView</I><BR/><I>ShipperView</I></TD></TR><TR><TD COLSPAN="2" BGCOLOR="white" ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#555555">UC-08, UC-10 · 522K0015</FONT></TD></TR></TABLE>>];
+    v_mgt [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCE6F2" SIDES="LTR" ALIGN="LEFT"><B>management.view</B></TD><TD BORDER="0"></TD></TR><TR><TD COLSPAN="2" BGCOLOR="white" ALIGN="LEFT" BALIGN="LEFT">MenuManagementView<BR/>ReportView</TD></TR><TR><TD COLSPAN="2" BGCOLOR="white" ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#555555">UC-14, UC-16 · 522K0041</FONT></TD></TR></TABLE>>];
+  }
+  subgraph cluster_app { label=<<B>«layer» Application (use case controllers and services)</B>>; labeljust=l; style="filled"; fillcolor="#F7F9FC"; color="#7F7F7F"; fontsize=11;
+    c_ord [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCE6F2" SIDES="LTR" ALIGN="LEFT"><B>ordering.control</B></TD><TD BORDER="0"></TD></TR><TR><TD COLSPAN="2" BGCOLOR="white" ALIGN="LEFT" BALIGN="LEFT"><I>OrderController</I><BR/><I>PaymentService «simulated, A-06»</I></TD></TR><TR><TD COLSPAN="2" BGCOLOR="white" ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#555555">UC-03, UC-04 · 522I0003</FONT></TD></TR></TABLE>>];
+    c_ops [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCE6F2" SIDES="LTR" ALIGN="LEFT"><B>operations.control</B></TD><TD BORDER="0"></TD></TR><TR><TD COLSPAN="2" BGCOLOR="white" ALIGN="LEFT" BALIGN="LEFT"><I>KitchenController</I><BR/><I>DeliveryController</I></TD></TR><TR><TD COLSPAN="2" BGCOLOR="white" ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#555555">UC-08, UC-10 · 522K0015</FONT></TD></TR></TABLE>>];
+    c_mgt [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCE6F2" SIDES="LTR" ALIGN="LEFT"><B>management.control</B></TD><TD BORDER="0"></TD></TR><TR><TD COLSPAN="2" BGCOLOR="white" ALIGN="LEFT" BALIGN="LEFT">MenuController<BR/>ReportController<BR/>ReportExporter</TD></TR><TR><TD COLSPAN="2" BGCOLOR="white" ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="9" COLOR="#555555">UC-14, UC-16 · 522K0041</FONT></TD></TR></TABLE>>];
+  }
+  subgraph cluster_dom { label=<<B>«layer» Domain (from the domain model, 2.1.7)</B>>; labeljust=l; style="filled"; fillcolor="#F7F9FC"; color="#7F7F7F"; fontsize=11;
+    d_cus [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E2F0D9" SIDES="LTR" ALIGN="LEFT"><B>customers</B></TD><TD BORDER="0"></TD></TR><TR><TD COLSPAN="2" BGCOLOR="white" ALIGN="LEFT" BALIGN="LEFT">Customer {abstract}<BR/>LocalCustomer<BR/>ForeignTourist<BR/>DeliveryAddress</TD></TR></TABLE>>];
+    d_ord [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E2F0D9" SIDES="LTR" ALIGN="LEFT"><B>orders</B></TD><TD BORDER="0"></TD></TR><TR><TD COLSPAN="2" BGCOLOR="white" ALIGN="LEFT" BALIGN="LEFT">Order<BR/>OrderLine<BR/>Voucher<BR/>Payment {abstract}<BR/>CashPayment<BR/>OnlinePayment</TD></TR></TABLE>>];
+    d_del [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E2F0D9" SIDES="LTR" ALIGN="LEFT"><B>delivery</B></TD><TD BORDER="0"></TD></TR><TR><TD COLSPAN="2" BGCOLOR="white" ALIGN="LEFT" BALIGN="LEFT">Delivery<BR/>Shipper</TD></TR></TABLE>>];
+    d_men [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E2F0D9" SIDES="LTR" ALIGN="LEFT"><B>hubs_menus</B></TD><TD BORDER="0"></TD></TR><TR><TD COLSPAN="2" BGCOLOR="white" ALIGN="LEFT" BALIGN="LEFT">Hub<BR/>KitchenStaff<BR/>Brand<BR/>MenuItem<BR/>HubItemAvailability</TD></TR></TABLE>>];
+    d_rep [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E2F0D9" SIDES="LTR" ALIGN="LEFT"><B>reports</B></TD><TD BORDER="0"></TD></TR><TR><TD COLSPAN="2" BGCOLOR="white" ALIGN="LEFT" BALIGN="LEFT">SalesReport<BR/>SalesReportLine<BR/>(built in memory, not stored)</TD></TR></TABLE>>];
+  }
+  subgraph cluster_da { label=<<B>«layer» Data access</B>>; labeljust=l; style="filled"; fillcolor="#F7F9FC"; color="#7F7F7F"; fontsize=11;
+    dao [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#FCE4D6" SIDES="LTR" ALIGN="LEFT"><B>dataaccess</B></TD><TD BORDER="0"></TD></TR><TR><TD COLSPAN="2" BGCOLOR="white" ALIGN="LEFT" BALIGN="LEFT">CustomerDAO<BR/>OrderDAO<BR/>PaymentDAO<BR/>DeliveryDAO<BR/>HubDAO<BR/>BrandDAO<BR/>MenuItemDAO</TD></TR></TABLE>>];
+  }
+  db [shape=cylinder, style=filled, fillcolor="#FFF2CC", fontsize=10, label=<<B>«database»</B><BR/>saigonbite (MySQL 8)<BR/><FONT POINT-SIZE="9">18 tables, 2 views (4.3.1)</FONT>>];
+  v_ord -> c_ord;
+  v_ops -> c_ops;
+  v_mgt -> c_mgt;
+  c_ord -> d_cus;
+  c_ord -> d_ord;
+  c_ord -> d_men;
+  c_ops -> d_ord;
+  c_ops -> d_del;
+  c_ops -> d_men;
+  c_mgt -> d_men;
+  c_mgt -> d_rep;
+  d_ord -> d_cus [constraint=false];
+  d_ord -> d_men [constraint=false];
+  d_del -> d_ord [constraint=false];
+  d_rep -> d_ord [constraint=false];
+  c_mgt -> dao [ltail=cluster_app, lhead=cluster_da, color="#C55A11", fontcolor="#C55A11", label=" load and save "];
+  dao -> d_rep [ltail=cluster_da, lhead=cluster_dom, constraint=false, color="#C55A11", fontcolor="#C55A11", label=" builds domain objects "];
+  dao -> db [label=" SQL "];
+  { rank=same; v_ord; v_ops; v_mgt; }
+  { rank=same; c_ord; c_ops; c_mgt; }
+  { rank=same; d_cus; d_ord; d_del; d_men; d_rep; dao; }
+  v_ord -> v_ops -> v_mgt [style=invis];
+  c_ord -> c_ops -> c_mgt [style=invis];
+  d_cus -> d_ord -> d_del -> d_men -> d_rep -> dao [style=invis];
+}
