@@ -85,6 +85,11 @@ Two rules keep the layers clean:
 - **Routes never contain SQL.** They call one controller method and show the result.
 - **Domain classes never touch the database.** The state machine lives in the domain classes; for example, `MenuItem.publish()` refuses anything that is not a Draft.
 
+The app itself is only Node.js. The two Python files are optional helper scripts for the report, and the app never runs them:
+
+- `db/05_db_checks.py` replays the UC-14 and UC-16 scenarios directly on the sample data to check the expected results (report 5.1).
+- `models/architecture/gen_pkg.py` generates the package diagram (report 4.2).
+
 ## Adding your use case (Thiện: UC-03, UC-04 · Tiến: UC-08, UC-10)
 
 Copy the UC-14 pattern:
