@@ -13,11 +13,12 @@ Online Food Delivery Hub for the SaigonBite case study (RAD final project, lectu
 ## What works now
 
 - **UC-14**: Menu management at `/admin/menu`. You can add, publish, edit, archive, restore and discard menu items, following the MenuItem state machine.
+- **UC-16**: Management reports at `/admin/reports`. The Sales report shows gross item sales of Delivered orders by hub, brand and item for a date range (at most 12 months), with optional hub and brand filters, a chart, and Excel or PDF export. It only reads data and shows no customer details.
 - **Shared JSON for other use cases:**
   - `GET /api/menu?hubId=1` shows what a customer can order at a hub.
   - `GET /api/hubs/workload` shows open orders against kitchen capacity.
   - `GET /api/health` checks the database.
-- **Placeholder pages** at `/order`, `/order/track`, `/kitchen`, `/shipper` and `/admin/reports` keep the menu links working until each owner builds their screen.
+- **Placeholder pages** at `/order`, `/order/track`, `/kitchen`, and `/shipper` keep the menu links working until each owner builds their screen.
 - **Not built yet:** login and roles. Every page is open to anyone who can reach the app, which is fine on localhost for the demo.
 
 ## First-time setup
@@ -65,6 +66,7 @@ npm test
 | File | What it checks |
 |---|---|
 | `tests/uc14.test.js` | T14-01 to T14-16, plus the state-machine guards |
+| `tests/uc16.test.js` | T16-01 to T16-12, plus the Report state-machine guards |
 | `tests/api.test.js` | the shared JSON endpoints |
 | `tests/domain.test.js` | the MenuItem state machine and Brand rules, with no database |
 

@@ -30,6 +30,12 @@ class BrandDAO {
     }));
   }
 
+  // Every brand, active or not (UC-16 filters: an archived brand still has past sales).
+  async findAll(db = pool) {
+    const [rows] = await db.execute('SELECT brand_id, name, cuisine_type, status FROM brand ORDER BY name');
+    return rows.map(toBrand);
+  }
+
   // One brand with its hubs and all its items (any state). Returns null if not found.
   async findByID(brandId, db = pool, { withItems = true } = {}) {
     const [rows] = await db.execute('SELECT brand_id, name, cuisine_type, status FROM brand WHERE brand_id = ?', [brandId]);
