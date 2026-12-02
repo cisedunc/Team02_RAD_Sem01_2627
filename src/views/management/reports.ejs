@@ -1,0 +1,100 @@
+<%- include('../partials/header') %>
+<%
+  const ddmmyyyy = (iso) => String(iso).split('-').reverse().join('/');
+  const checked = (ids, id) => ids.includes(String(id)) ? 'checked' : '';
+%>
+<p class="crumbs"><a href="/">Home</a> / Management reports</p>
+<h1>Management reports</h1>
+<p class="lead">Sales are the gross item sales of <strong>Delivered</strong> orders placed in the period, before delivery fees and voucher discounts. Reports only read data and show no customer details.</p>
+
+<form class="panel filters" method="get" action="/admin/reports">
+  <input type="hidden" name="run" value="1">
+  <div class="filter-row">
+    <label>Report
+      <select name="type">
+        <% types.forEach(function (t) { %>
+          <option value="<%= t.code %>" <%= filters.type === t.code ? 'selected' : '' %> <%= t.available ? '' : 'disabled' %>><%= t.name %><%= t.available ? '' : ' (next release)' %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label>From <input type="date" name="from" value="<%= filters.from %>" required></label>
+    <label>To <input type="date" name="to" value="<%= filters.to %>" required></label>
+  </div>
+  <div class="filter-row">
+    <fieldset>
+      <legend>Hubs <span class="desc">(none ticked = all)</span></legend>
+      <% hubs.forEach(function (h) { %>
+        <label class="tick"><input type="checkbox" name="hubId" value="<%= h.hubId %>" <%= checked(filters.hubIds, h.hubId) %>> <%= h.name %><%= h.status === 'Active' ? '' : ' (' + h.status + ')' %></label>
+      <% }) %>
+    </fieldset>
+    <fieldset>
+      <legend>Brands <span class="desc">(none ticked = all)</span></legend>
+      <% brands.forEach(function (b) { %>
+        <label class="tick"><input type="checkbox" name="brandId" value="<%= b.brandId %>" <%= checked(filters.brandIds, b.brandId) %>> <%= b.name %><%= b.status === 'Active' ? '' : ' (' + b.status + ')' %></label>
+      <% }) %>
+    </fieldset>
+  </div>
+  <p><button class="btn" type="submit">Run report</button></p>
+</form>
+
+<% if (error) { %>
+  <div class="alert err" role="alert">Cannot run the report: <%= error %>.</div>
+<% } %>
+
+<% if (report && report.status === 'Empty') { %>
+  <div class="alert" role="status">No data for these filters: no Delivered orders were placed from <%= ddmmyyyy(report.fromDate) %> to <%= ddmmyyyy(report.toDate) %>. Change the filters and run it again.</div>
+<% } %>
+
+<% if (report && report.canExport()) { %>
+  <section class="report" data-status="<%= report.status %>">
+    <div class="report-head">
+      <div>
+        <h2>Sales report <small><%= ddmmyyyy(report.fromDate) %> to <%= ddmmyyyy(report.toDate) %></small></h2>
+        <p class="desc">Hubs: <%= report.labels.hubs %> · Brands: <%= report.labels.brands %></p>
+      </div>
+      <div class="total">
+        <span class="desc">Grand total</span>
+        <strong id="grand-total"><%= vnd(report.getGrandTotal()) %></strong>
+        <span class="desc"><%= report.getTotalQuantity() %> items sold</span>
+      </div>
+    </div>
+
+    <div class="charts">
+      <% [['Revenue by hub', report.totalsBy('hubName')], ['Revenue by brand', report.totalsBy('brandName')]].forEach(function (chart) {
+           const max = Math.max(...chart[1].map((r) => r.revenue)); %>
+        <div class="chart">
+          <h3><%= chart[0] %></h3>
+          <% chart[1].forEach(function (row) { %>
+            <div class="bar-row">
+              <span class="bar-label"><%= row.name %></span>
+              <span class="bar"><span style="width: <%= Math.max(2, Math.round(row.revenue / max * 100)) %>%"></span></span>
+              <span class="num"><%= vnd(row.revenue) %></span>
+            </div>
+          <% }) %>
+        </div>
+      <% }) %>
+    </div>
+
+    <table class="grid report-lines">
+      <thead><tr><th>Hub</th><th>Brand</th><th>Item</th><th class="num">Quantity</th><th class="num">Revenue</th></tr></thead>
+      <tbody>
+      <% report.lines.forEach(function (line) { %>
+        <tr>
+          <td><%= line.hubName %></td>
+          <td><%= line.brandName %></td>
+          <td><%= line.itemName %><% if (line.itemStatus === 'Archived') { %> <span class="badge archived">Archived</span><% } %></td>
+          <td class="num"><%= line.quantity %></td>
+          <td class="num"><%= vnd(line.revenue) %></td>
+        </tr>
+      <% }) %>
+      </tbody>
+      <tfoot><tr><td colspan="3"><strong>Grand total</strong></td><td class="num"><strong><%= report.getTotalQuantity() %></strong></td><td class="num"><strong><%= vnd(report.getGrandTotal()) %></strong></td></tr></tfoot>
+    </table>
+
+    <p class="export">Export:
+      <a class="btn small ghost" href="<%= exportUrl('xlsx') %>">Excel</a>
+      <a class="btn small ghost" href="<%= exportUrl('pdf') %>">PDF</a>
+    </p>
+  </section>
+<% } %>
+<%- include('../partials/footer') %>

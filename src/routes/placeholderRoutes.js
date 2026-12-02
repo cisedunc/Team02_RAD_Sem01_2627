@@ -22,9 +22,6 @@ const pages = [
   { path: '/shipper', uc: 'UC-10 Deliver an order', owner: TEAM.tien,
     files: ['src/routes/operationsRoutes.js', 'src/application/operations/DeliveryController.js', 'src/views/operations/'],
     uses: 'delivery table; cash collected on delivery updates cash_payment' },
-  { path: '/admin/reports', uc: 'UC-16 Produce management reports', owner: TEAM.ducanh,
-    files: ['src/routes/reportRoutes.js', 'src/application/management/ReportController.js', 'src/views/management/'],
-    uses: 'Delivered orders placed in the date range (A-12), read only' },
 ];
 
 const router = express.Router();
