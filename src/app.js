@@ -28,6 +28,7 @@ function createApp() {
   app.use('/admin/menu', require('./routes/managementRoutes'));
   app.use('/admin/reports', require('./routes/reportRoutes'));
   app.use('/api', require('./routes/apiRoutes'));
+  app.use('/api', require('./routes/operationsRoutes'));
   app.use('/', require('./routes/placeholderRoutes').router);
 
   app.use((req, res) => {
