@@ -1,0 +1,45 @@
+%% UC-10 Final Design Class Diagram
+%% Author: 522K0015 (Trần Huy Tiến)
+classDiagram
+    class DeliveryController {
+      +listForShipper(shipperId)
+      +assign(orderId, shipperId, distanceKm)
+      +pickup(deliveryId, shipperId)
+      +complete(deliveryId, shipperId)
+      +fail(deliveryId, shipperId, reason)
+    }
+    class Delivery {
+      +deliveryId
+      +orderId
+      +shipperId
+      +distanceKm
+      +status
+      +failureReason
+      +canTransitionTo(status)
+      +transitionTo(status, reason)
+    }
+    class CashPayment {
+      +paymentId
+      +orderId
+      +amount
+      +status
+      +shipperId
+      +collectedAt
+      +collect(shipperId)
+      +cancel()
+    }
+    class DeliveryDAO {
+      +findByShipper(shipperId)
+      +assign(data)
+      +pickup(deliveryId, shipperId)
+      +complete(deliveryId, shipperId)
+      +fail(deliveryId, shipperId, reason)
+    }
+    class PaymentDAO {
+      +collectForDelivery(orderId, shipperId)
+      +cancelPendingCashForOrder(orderId)
+    }
+    DeliveryController --> DeliveryDAO
+    DeliveryController --> PaymentDAO
+    DeliveryController --> Delivery
+    DeliveryController --> CashPayment

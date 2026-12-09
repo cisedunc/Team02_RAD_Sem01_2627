@@ -1,0 +1,9 @@
+%% UC-10 Three-Layer Design
+%% Author: 522K0015 (Trần Huy Tiến)
+flowchart LR
+    V[View / REST API routes] --> C[DeliveryController]
+    C --> D[Domain: Delivery, CashPayment, Order]
+    C --> DA[DeliveryDAO]
+    C --> PA[PaymentDAO]
+    DA --> DB[(MySQL: delivery, orders, shipper)]
+    PA --> DB2[(MySQL: payment, cash_payment)]

@@ -1,0 +1,9 @@
+%% UC-10 Delivery State Machine
+%% Author: 522K0015 (Trần Huy Tiến)
+stateDiagram-v2
+    [*] --> Assigned: shipper accepts Ready order
+    Assigned --> PickedUp: pick up order / record pickedUpAt
+    PickedUp --> Delivered: hand over order and collect cash if Cash / set Payment = Paid
+    PickedUp --> Failed: delivery unsuccessful [reason given] / cancel pending cash payment
+    Delivered --> [*]
+    Failed --> [*]
