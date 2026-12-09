@@ -1,19 +1,25 @@
-// Order domain entity and state machine shared by UC-03, UC-04, UC-08 and UC-10.
+// Order domain entity and lifecycle guard shared by UC-03, UC-04, UC-08 and UC-10.
 // UC-08 handles kitchen confirmation/rejection and preparation; UC-10 handles delivery.
-// Assumptions agreed for the project scope: customers may cancel before preparation;
-// rejection is only possible while Placed; delivery failure happens after pickup.
+// A-11: customers may cancel only before preparation starts (Placed or Confirmed).
+// Rejection and delivery-failure reasons are required by the use-case rules.
 // Author: 522K0015 (Trần Huy Tiến).
 const DomainError = require('../DomainError');
 const { OrderStatus, ORDER_TRANSITIONS } = require('./OrderStatus');
 
 class Order {
-  constructor({ orderId = null, status = OrderStatus.PLACED, cancelReason = null } = {}) {
+  constructor({
+    orderId = null,
+    status = OrderStatus.PLACED,
+    cancelReason = null,
+    failureReason = null,
+  } = {}) {
     if (!Object.values(OrderStatus).includes(status)) {
       throw DomainError.invalid(`unknown order status: ${status}`);
     }
     this.orderId = orderId;
     this.status = status;
     this.cancelReason = cancelReason;
+    this.failureReason = failureReason;
   }
 
   canTransitionTo(nextStatus) {
@@ -28,9 +34,14 @@ class Order {
       throw DomainError.conflict(`cannot change order from ${this.status} to ${nextStatus}`);
     }
 
-    const needsReason = [OrderStatus.REJECTED, OrderStatus.CANCELLED].includes(nextStatus);
     const cleanReason = String(reason ?? '').trim();
-    if (needsReason && !cleanReason) {
+    const requiresReason = [
+      OrderStatus.REJECTED,
+      OrderStatus.CANCELLED,
+      OrderStatus.FAILED,
+    ].includes(nextStatus);
+
+    if (requiresReason && !cleanReason) {
       throw DomainError.invalid(`a reason is required when an order becomes ${nextStatus}`);
     }
     if (cleanReason.length > 255) {
@@ -38,7 +49,12 @@ class Order {
     }
 
     this.status = nextStatus;
-    if (needsReason) this.cancelReason = cleanReason;
+    if ([OrderStatus.REJECTED, OrderStatus.CANCELLED].includes(nextStatus)) {
+      this.cancelReason = cleanReason;
+    }
+    if (nextStatus === OrderStatus.FAILED) {
+      this.failureReason = cleanReason;
+    }
     return this;
   }
 }
