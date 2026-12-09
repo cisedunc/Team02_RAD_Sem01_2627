@@ -1,0 +1,23 @@
+%% UC-10 System Sequence Diagram
+%% Author: 522K0015 (Trần Huy Tiến)
+sequenceDiagram
+    actor Shipper
+    participant System
+    participant Delivery
+    participant Payment
+    Shipper->>System: assign(orderId, shipperId, distanceKm)
+    System->>Delivery: create Assigned
+    System-->>Shipper: assignment confirmed
+    Shipper->>System: pickup(deliveryId, shipperId)
+    System->>Delivery: transitionTo(PickedUp)
+    System-->>Shipper: pickup recorded
+    alt successful handoff
+        Shipper->>System: complete(deliveryId, shipperId)
+        System->>Payment: collect cash or verify Paid
+        System->>Delivery: transitionTo(Delivered)
+        System-->>Shipper: delivery completed
+    else unsuccessful handoff
+        Shipper->>System: fail(deliveryId, shipperId, reason)
+        System->>Delivery: transitionTo(Failed, reason)
+        System-->>Shipper: failure recorded
+    end

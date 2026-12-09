@@ -1,0 +1,11 @@
+%% UC-10 Communication Diagram
+%% Author: 522K0015 (Trần Huy Tiến)
+flowchart LR
+    Shipper((Shipper)) --> Routes[operationsRoutes]
+    Routes --> Controller[DeliveryController]
+    Controller --> Delivery[Delivery]
+    Controller --> CashPayment[CashPayment]
+    Controller --> DDAO[DeliveryDAO]
+    Controller --> PDAO[PaymentDAO]
+    DDAO --> DB[(Database)]
+    PDAO --> DB

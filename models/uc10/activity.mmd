@@ -1,0 +1,25 @@
+%% UC-10 Activity Diagram
+%% Author: 522K0015 (Trần Huy Tiến)
+flowchart TD
+    A([Start]) --> B[Select a Ready order and Available shipper]
+    B --> C[Enter delivery distance manually]
+    C --> D{Within hub delivery limit?}
+    D -- No --> X[Reject assignment]
+    D -- Yes --> E[Create Delivery: Assigned]
+    E --> F[Set shipper OnDelivery]
+    F --> G[Shipper picks up order]
+    G --> H[Delivery and Order become PickedUp]
+    H --> I{Successful handoff?}
+    I -- Yes --> J{Payment type?}
+    J -- Cash --> K[Collect cash and set Payment Paid]
+    J -- Online --> L[Verify Payment is already Paid]
+    K --> M[Set Delivery and Order Delivered]
+    L --> M
+    M --> N[Set shipper Available]
+    I -- No --> O[Enter failure reason]
+    O --> P[Set Delivery and Order Failed]
+    P --> Q[Cancel pending cash payment]
+    Q --> R[Set shipper Available]
+    X --> S([End])
+    N --> S
+    R --> S
